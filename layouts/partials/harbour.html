@@ -1,0 +1,47 @@
+<svg class="harbour" viewBox="0 0 128 62" shape-rendering="crispEdges" aria-hidden="true">
+  <defs>
+    <pattern id="windows" width="8" height="9" patternUnits="userSpaceOnUse">
+      <rect width="8" height="9" fill="var(--near)" />
+      <path fill="var(--glass)" d="M1 1h1v1H1zM5 1h1v1H5zM3 4h1v1H3zM5 7h1v1H5z" />
+      <path fill="var(--lit)" d="M3 1h1v1H3zM1 4h1v1H1zM5 4h1v1H5zM3 7h1v1H3z" />
+      <path fill="var(--far)" d="M1 7h1v1H1z" />
+    </pattern>
+  </defs>
+  <g class="sun">
+    <circle cx="97" cy="16" r="10" fill="var(--orange)" />
+    <path fill="none" stroke="var(--border-strong)" d="M12 17h2v1h1v-1h2M20 13h2v1h1v-1h2M57 9h2v1h1V9h2" />
+  </g>
+  <g class="moon">
+    <path fill="var(--text)" d="M97 6a10 10 0 1 0 10 17A10 10 0 0 1 97 6Z" />
+    <path fill="var(--muted)" d="M2 14h1v1H2zM11 20h1v1h-1zM16 7h1v1h-1zM22 16h1v1h-1zM30 3h1v1h-1zM37 9h1v1h-1zM53 3h1v1h-1zM57 12h1v1h-1zM64 6h1v1h-1zM76 2h1v1h-1zM83 12h1v1h-1zM105 5h1v1h-1zM116 16h1v1h-1zM122 9h1v1h-1z" />
+  </g>
+  <path fill="var(--far)" d="M1 40V35h6v-5h6v2h5v-7h5v4h4v-2h5v5h6v-3h5v4h6v-9h7v6h6v-4h14v-4h5v5h6v5h6v-3h4v5h5v-7h5v-4h4v5h6v-2h5v7h5v7Z" />
+  <path fill="var(--glass)" d="M70 10h1v4h-1zM73 10h1v4h-1z" />
+  {{ range slice (slice 2 6 8) (slice 10 7 13) (slice 19 5 10) (slice 51 7 19) (slice 59 6 23) (slice 67 9 28) (slice 78 6 21) (slice 86 7 14) (slice 98 8 11) (slice 109 6 17) (slice 116 7 10) (slice 54 9 9) (slice 65 7 12) (slice 74 8 7) (slice 91 8 8) }}
+    {{ $x := index . 0 }}{{ $w := index . 1 }}{{ $h := index . 2 }}
+    <g transform="translate({{ $x }} {{ sub 41 $h }})">
+      <rect x="1" y="-1" width="{{ sub $w 3 }}" height="1" fill="var(--near)" />
+      <rect width="{{ $w }}" height="{{ $h }}" fill="url(#windows)" />
+      <rect x="{{ sub $w 2 }}" width="2" height="{{ $h }}" fill="var(--glass)" />
+      <rect class="room" x="1" y="{{ if gt $h 12 }}7{{ else }}4{{ end }}" width="1" height="1" style="animation-delay: -{{ mod $x 16 }}s" />
+    </g>
+  {{ end }}
+  <path fill="var(--near)" d="M45 2h1v9h1v3h2v1h2v3h-2v1h-2v10h1v7h1v5h-7v-5h1v-7h1V19h-2v-1h-2v-3h2v-1h2v-3h1Z" />
+  <path fill="var(--glass)" d="M46 18h1v22h-1z" />
+  <path fill="var(--lit)" d="M41 16h9v1h-9z" />
+  <path class="beacon" fill="var(--orange)" d="M45 1h1v2h-1z" />
+  <path fill="var(--near)" stroke="var(--far)" d="M20 40a11 7 0 0 1 22 0Z" />
+  <path fill="var(--border-strong)" d="M0 40h128v1H0z" />
+  <g fill="none" stroke="var(--glass)">
+    <path class="ripple" d="M1 43h8m5 1h8m7-1h4m6 1h8m5-1h7m5 1h8m5-1h6m22 1h7m6-1h6M7 51h5m16 3h5m12-5h6m8 7h3m12-5h4m32 3h6M23 60h5m52-2h7" />
+    <path class="ripple" style="animation-delay:-1.2s" d="M3 47h4m11 1h4m14-2h5m12 2h4m8-2h8m3 2h6m20-1h6m12 3h4M11 56h6m21 1h4m7-4h8m9 7h5m47-3h4" />
+    <path class="ripple" stroke="var(--orange)" style="animation-delay:-2.4s" d="M88 43h10m2 1h5m-12 2h7m-11 2h6m1 2h6m-12 4h7m-1 4h4" />
+  </g>
+  <g class="ferry">
+    <path fill="var(--far)" d="M-6 53h8v1h-8z" />
+    <path fill="var(--text)" d="M0 51h16v1h-2v1H2v-1H0z" />
+    <path fill="var(--border-strong)" d="M3 48h10v3H3zM8 46h3v2H8z" />
+    <path fill="#ffe0a3" d="M4 49h2v1H4zM7 49h2v1H7zM10 49h2v1h-2z" />
+    <path fill="var(--orange)" d="M2 47h12v1H2z" />
+  </g>
+</svg>

@@ -20,15 +20,16 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $desc }}" />
     <link rel="canonical" href="{{ .Permalink }}" />
-    <meta name="theme-color" content="#faf9f5" />
+    <meta name="theme-color" content="#f9fafc" />
 
     <script>
       (() => {
+        let dark = matchMedia('(prefers-color-scheme: dark)').matches;
         try {
           const saved = localStorage.getItem("theme");
-          const dark = saved === "dark";
-          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          if (saved) dark = saved === "dark";
         } catch (_) {}
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();
     </script>
 
@@ -50,38 +51,37 @@
     <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ .Site.Title }}" />
     {{- end }}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {{ if .IsHome }}<link rel="stylesheet" href="/harbour.css" />{{ end }}
     <link rel="stylesheet" href="/styles.css?v={{ now.Unix }}" />
   </head>
   <body>
     <div class="container">
       <div class="site-frame">
         <header class="site-header">
-          <a class="brand" href="/">{{ .Site.Title }}<span class="cursor" aria-hidden="true"></span></a>
+          <a class="brand" href="/"><span aria-hidden="true">&gt;_</span>{{ .Site.Title }}</a>
           <nav class="site-nav">
-            <a href="/posts/">writing</a>
-            <a href="/reads/">reads</a>
-            <a href="/about/">about</a>
-            <a class="rss-link" href="/index.xml" title="Subscribe via RSS" aria-label="Subscribe via RSS">
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
-                <circle cx="3" cy="13" r="2" />
-                <path d="M2 6.5a.5.5 0 0 1 .5-.5A7.5 7.5 0 0 1 10 13.5a.5.5 0 0 1-1 0A6.5 6.5 0 0 0 2.5 7 .5.5 0 0 1 2 6.5z" />
-                <path d="M2 2.5a.5.5 0 0 1 .5-.5A11.5 11.5 0 0 1 14 13.5a.5.5 0 0 1-1 0A10.5 10.5 0 0 0 2.5 3 .5.5 0 0 1 2 2.5z" />
-              </svg>
-            </a>
+            <a href="/posts/">Writing</a>
+            <a href="/reads/">Reads</a>
+            <a href="/about/">About</a>
             <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-              <span class="theme-icon" aria-hidden="true">◐</span>
+              <svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+                <g class="sun"><circle cx="12" cy="12" r="4" /><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" /></g>
+              </svg>
             </button>
           </nav>
         </header>
         {{ block "main" . }}{{ end }}
         {{ block "footer" . }}
-          <footer class="footer">© {{ now.Format "2006" }} {{ .Site.Title }} · built with Hugo.</footer>
+          <footer class="footer">
+            <span>© Hayden Meloche</span>
+            <nav>
+              {{ with .Site.GetPage "/about" }}
+                {{ range where .Params.links "label" "in" (slice "Email" "GitHub") }}<a href="{{ .href }}">{{ .label }}</a>{{ end }}
+              {{ end }}
+              <a href="/index.xml">RSS</a>
+            </nav>
+          </footer>
         {{ end }}
       </div>
     </div>
@@ -91,6 +91,7 @@
         if (!toggle) return;
         const setTheme = (dark) => {
           document.documentElement.dataset.theme = dark ? "dark" : "light";
+          document.querySelector('meta[name="theme-color"]').content = dark ? "#101729" : "#f9fafc";
           toggle.setAttribute("aria-pressed", String(dark));
           toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
           toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";

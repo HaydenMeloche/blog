@@ -1,39 +1,41 @@
 {{ define "main" }}
-  {{ $about := .Site.GetPage "/about" }}
-  <div class="main home">
-    <section class="profile">
-      <h1>Hayden Meloche</h1>
-      <p class="profile-role">{{ with $about }}{{ .Params.currently }} · {{ .Params.location }}{{ end }}</p>
-      <p class="profile-intro">{{ .Site.Params.bio }}</p>
-    </section>
-
-    <section class="about-section">
-      <h2 class="section-label">Recent writing</h2>
-      <div class="post-list">
-        {{ range first 3 (where .Site.RegularPages "Section" "posts") }}
-          <article class="post-card">
-            <div class="post-meta">{{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} min read</div>
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-            <p>{{ .Summary }}</p>
-          </article>
+  <main class="home">
+    <div class="profile">
+      <div>
+        <h1>Hayden Meloche</h1>
+        {{ with .Site.GetPage "/about" }}
+          <p>{{ .Params.currently }} in {{ index (split .Params.location ",") 0 }}.<br>Husband, hacker and macro tracker.</p>
         {{ end }}
       </div>
-      <div class="more-link"><a href="/posts/">All writing →</a></div>
+      {{ partial "harbour.html" . }}
+    </div>
+
+    <section class="panel">
+      <div class="panel-label">
+        <h2>Recent writing</h2>
+        <a href="/posts/">All writing →</a>
+      </div>
+      {{ range first 3 (where .Site.RegularPages "Section" "posts") }}
+        <a class="entry" href="{{ .RelPermalink }}">
+          <span>{{ .Title }}</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        </a>
+      {{ end }}
     </section>
 
     {{ with where .Site.RegularPages "Section" "reads" }}
-      <section class="about-section">
-        <h2 class="section-label">Recently read</h2>
-        <ul class="read-links">
-          {{ range first 5 . }}
-            <li>
-              <a href="{{ .Params.link }}" rel="noopener">{{ .Title }}<span class="read-arrow" aria-hidden="true"> ↗</span></a>
-              <span class="read-domain">{{ .Params.domain }}</span>
-            </li>
-          {{ end }}
-        </ul>
-        <div class="more-link"><a href="/reads/">More worth reading →</a></div>
+      <section class="panel reading">
+        <div class="panel-label">
+          <h2>Worth reading</h2>
+          <a href="/reads/">All reads →</a>
+        </div>
+        {{ range first 5 . }}
+          <a class="entry" href="{{ .Params.link }}" rel="noopener">
+            <span>{{ .Title }} <span aria-hidden="true">↗</span></span>
+            <small>{{ .Params.domain }}</small>
+          </a>
+        {{ end }}
       </section>
     {{ end }}
-  </div>
+  </main>
 {{ end }}
