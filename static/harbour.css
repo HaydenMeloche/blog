@@ -19,6 +19,8 @@
 .harbour .ferry { transform: translateX(86px); }
 .harbour .room { fill: var(--lit); }
 .harbour .ripple { opacity: 0.7; }
+.harbour .dog { fill: #211d2b; }
+[data-theme="dark"] .harbour .dog { fill: #5b5274; }
 
 @media (max-width: 710px) {
   .harbour {
@@ -35,7 +37,7 @@
 }
 
 @keyframes cross {
-  from { transform: translateX(-22px); }
+  from { transform: translateX(-26px); }
   to { transform: translateX(144px); }
 }
 
