@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "hugo-bin": "^0.163.0",
+    "playwright": "^1.66.0",
     "wrangler": "^4.142.0"
   },
   "hugo-bin": {
