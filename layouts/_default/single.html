@@ -4,8 +4,6 @@
       <h1>{{ .Title }}</h1>
       {{ .Content }}
 
-      <p class="post-end" aria-hidden="true"><span>$ exit 0</span></p>
-
       <div class="post-nav">
         {{ with .PrevInSection }}
           <a href="{{ .RelPermalink }}">&#8592; Previous: {{ .Title }}</a>
