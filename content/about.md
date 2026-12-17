@@ -7,7 +7,7 @@ links:
   - label: "Email"
     href: "mailto:meloche.hayden@gmail.com"
   - label: "LinkedIn"
-    href: "https://www.linkedin.com/in/haydenmeloche"
+    href: "https://www.linkedin.com/in/hayden-meloche/"
   - label: "GitHub"
     href: "https://github.com/HaydenMeloche"
 ---

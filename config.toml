@@ -32,7 +32,7 @@ enableRobotsTXT = true
   description = "Low-latency thoughts on engineering, leadership, and whatever else comes to mind."
   bio = "Engineering leader with a fintech background. Husband, hacker and macro tracker."
   status = "status: online · location: hayden.dev"
-  email = "hello@hayden.dev"
+  email = "meloche.hayden@gmail.com"
 
 [mediaTypes]
   [mediaTypes."text/markdown"]
