@@ -24,10 +24,15 @@
 
     <script>
       (() => {
-        let dark = true;
+        let dark;
         try {
-          dark = localStorage.getItem("theme") !== "light";
+          const saved = localStorage.getItem("theme");
+          if (saved) dark = saved === "dark";
         } catch (_) {}
+        if (dark === undefined) {
+          const hour = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+          dark = hour < 7 || hour >= 19;
+        }
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();
     </script>
